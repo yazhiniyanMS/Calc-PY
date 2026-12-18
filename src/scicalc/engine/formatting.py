@@ -10,7 +10,6 @@ import math
 
 MINUS = "\u2212"  # typographic minus sign, accepted by the lexer
 
-#: Significant digits shown, in line with hardware scientific calculators.
 DEFAULT_SIGNIFICANT_DIGITS = 12
 
 

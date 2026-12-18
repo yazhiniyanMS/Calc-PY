@@ -153,7 +153,6 @@ class Display(QFrame):
         layout.setContentsMargins(14, 8, 14, 10)
         layout.setSpacing(2)
 
-        # Annunciator row -------------------------------------------------
         row = QHBoxLayout()
         row.setSpacing(2)
         small = sans_font(11, QFont.Weight.Medium)
@@ -194,7 +193,6 @@ class Display(QFrame):
         row.addWidget(self.history_button)
         layout.addLayout(row)
 
-        # Expression and result ---------------------------------------------
         layout.addSpacing(6)
         self.expression = ExpressionEdit(self)
         self.expression.setObjectName("Expression")

@@ -1,10 +1,4 @@
-"""Exception hierarchy for the calculation engine.
-
-Every error raised by the engine derives from :class:`CalculatorError`, so a
-caller (the UI, a test, a script) can catch one type and still tell the
-categories apart when it matters. Each error carries a short, human-readable
-``message`` suitable for showing directly on the calculator display.
-"""
+"""Engine errors. All derive from CalculatorError; ``message`` is shown on the display."""
 
 from __future__ import annotations
 

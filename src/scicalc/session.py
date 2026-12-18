@@ -1,8 +1,4 @@
-"""Calculator session: ties the engine to angle mode, memory, history and Ans.
-
-This is the object the UI talks to. It contains no Qt code, which keeps the
-behaviour testable without a display.
-"""
+"""Calculator state used by the UI: angle mode, memory, history and Ans."""
 
 from __future__ import annotations
 
@@ -55,8 +51,6 @@ class CalculatorSession:
         self.history.add(HistoryEntry(expression.strip(), result.value, result.display, self.angle_mode))
         return result
 
-    # Memory operations are expressed on values so the UI decides what value
-    # (the current expression, or the last answer) M+ applies to.
     def memory_add(self, value: float) -> float:
         return self.memory.add(value)
 

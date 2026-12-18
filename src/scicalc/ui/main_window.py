@@ -69,7 +69,6 @@ class MainWindow(QMainWindow):
     def editor(self) -> ExpressionEdit:
         return self.display.expression
 
-    # -- wiring ----------------------------------------------------------------
     def _connect(self) -> None:
         self.keypad.key_activated.connect(self.activate_key)
         ed = self.editor
@@ -92,7 +91,6 @@ class MainWindow(QMainWindow):
         for sequence, slot in shortcuts.items():
             QShortcut(QKeySequence(sequence), self, slot)
 
-    # -- input -----------------------------------------------------------------
     def activate_key(self, spec: KeySpec) -> None:
         if spec.command is not None:
             self.run_command(spec.command)
@@ -135,7 +133,6 @@ class MainWindow(QMainWindow):
         pos = self.editor.cursorPosition()
         return self.editor.text()[pos - 1] if pos > 0 else ""
 
-    # -- commands ----------------------------------------------------------------
     def run_command(self, command: Command) -> None:
         handlers = {
             Command.EVALUATE: self.evaluate,
@@ -206,7 +203,6 @@ class MainWindow(QMainWindow):
     def toggle_angle_mode(self) -> None:
         self.set_angle_mode(AngleMode.RAD if self.session.angle_mode is AngleMode.DEG else AngleMode.DEG)
 
-    # -- memory ------------------------------------------------------------------
     def memory_apply(self, add: bool) -> None:
         """M+ / M−: apply the current expression's value (or Ans) to memory."""
         expression = self.editor.text().strip()
@@ -236,7 +232,6 @@ class MainWindow(QMainWindow):
         self.session.memory_clear()
         self.display.set_memory_indicator(False)
 
-    # -- history -----------------------------------------------------------------
     def step_history(self, step: int) -> None:
         entries = list(self.session.history)
         if not entries:
@@ -267,7 +262,6 @@ class MainWindow(QMainWindow):
     def _refresh_history(self) -> None:
         self.history_panel.set_entries(list(self.session.history))
 
-    # -- display -------------------------------------------------------------------
     def _show_final(self, text: str) -> None:
         self._showing_result = True
         self.display.result.show_result(text, ResultState.FINAL)
@@ -293,7 +287,6 @@ class MainWindow(QMainWindow):
             return
         result.show_result(preview.display, ResultState.PREVIEW)
 
-    # -- layout ----------------------------------------------------------------------
     def resizeEvent(self, event: QResizeEvent) -> None:  # noqa: N802 - Qt API
         super().resizeEvent(event)
         self._update_layout_mode()

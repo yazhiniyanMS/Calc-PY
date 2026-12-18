@@ -16,8 +16,7 @@ def _fn(key_id: str, label: str, name: str, tooltip: str, sup: str = "") -> KeyS
     return KeySpec(key_id, label, R.FUNCTION, insert=f"{name}(", wrap=")", superscript=sup, tooltip=tooltip)
 
 
-# Scientific group, 6 x 5. Families share columns: sin/cos/tan sit above their
-# inverses and hyperbolic forms; roots and powers share a column pair.
+# 6 x 5. Inverse and hyperbolic trig sit under sin/cos/tan.
 SCIENTIFIC_ROWS: list[list[KeySpec]] = [
     [
         KeySpec("mc", "MC", R.MEMORY, command=Command.MEMORY_CLEAR, tooltip="Memory clear"),
@@ -70,7 +69,7 @@ SCIENTIFIC_ROWS: list[list[KeySpec]] = [
     ],
 ]
 
-# Numeric group, 4 x 5, with the operators in the right-hand column.
+# 4 x 5.
 NUMERIC_ROWS: list[list[KeySpec]] = [
     [
         KeySpec("clear", "AC", R.CLEAR, command=Command.CLEAR, tooltip="All clear  (Esc)"),
@@ -159,9 +158,7 @@ class Keypad(QWidget):
         self._wide = wide
         direction = QBoxLayout.Direction.LeftToRight if wide else QBoxLayout.Direction.TopToBottom
         self._layout.setDirection(direction)
-        # Both groups have five rows. Side by side they share a height and take
-        # widths in proportion to their column counts (6 : 4), so every key is
-        # the same width and the rows line up across the two groups.
+        # 6:4 matches the column counts, so keys come out the same width.
         self._layout.setStretch(0, 6 if wide else 1)
         self._layout.setStretch(1, 4 if wide else 1)
 

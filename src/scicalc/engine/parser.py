@@ -1,4 +1,4 @@
-"""Recursive-descent parser producing an AST. No ``eval`` or ``exec`` is used.
+"""Recursive-descent parser that builds an AST.
 
 Grammar, from lowest to highest precedence::
 
@@ -59,7 +59,6 @@ class _Parser:
         self._tokens = tokens
         self._index = 0
 
-    # -- helpers -----------------------------------------------------------
     @property
     def _current(self) -> Token:
         return self._tokens[self._index]
@@ -75,7 +74,6 @@ class _Parser:
             raise ParseError(message, self._current.position)
         return self._advance()
 
-    # -- grammar -----------------------------------------------------------
     def parse(self) -> Node:
         node = self._additive()
         token = self._current

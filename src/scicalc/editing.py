@@ -1,8 +1,6 @@
-"""Text-editing rules for the expression line, independent of Qt.
+"""Calculator-specific edits to the expression text (no Qt).
 
-The UI's line edit handles ordinary cursor movement and deletion itself; the
-functions here implement the calculator-specific edits so they can be tested
-directly.
+Ordinary cursor movement and deletion are left to QLineEdit.
 """
 
 from __future__ import annotations

@@ -6,11 +6,7 @@ import math
 
 
 class Memory:
-    """A single memory register, as found on hardware scientific calculators.
-
-    The register starts empty. ``M+``/``M−`` on an empty register treat it as
-    zero. :attr:`is_set` lets the UI show the ``M`` indicator.
-    """
+    """Single memory register. Starts empty; M+/M− treat an empty register as 0."""
 
     def __init__(self) -> None:
         self._value: float | None = None

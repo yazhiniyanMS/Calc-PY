@@ -1,8 +1,7 @@
-"""Keypad key definitions and the painted key widget.
+"""Key definitions and the key widget.
 
-Keys are drawn by hand rather than styled QPushButtons so labels can carry
-real superscripts (sin⁻¹, xʸ, ʸ√x) in fonts that lack the Unicode
-superscript glyphs, and so each key role can scale its type with the key.
+Keys are painted directly so labels like sin⁻¹ and xʸ can use real
+superscripts (the bundled fonts have no superscript minus or y glyphs).
 """
 
 from __future__ import annotations
@@ -89,7 +88,6 @@ class Key(QAbstractButton):
         self._flashing = False
         self.update()
 
-    # -- painting ------------------------------------------------------------
     def _background(self) -> QColor:
         if self.isDown() or self._flashing:
             return QColor(self._style.pressed)

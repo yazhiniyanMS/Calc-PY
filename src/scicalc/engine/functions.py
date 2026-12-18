@@ -1,9 +1,6 @@
-"""Mathematical functions and constants known to the engine.
+"""Functions and constants. Each function checks its own domain.
 
-Each function validates its own domain and raises a specific engine error
-instead of leaking ``ValueError``/``OverflowError`` from :mod:`math`. Adding a
-function means adding one :class:`FunctionSpec` to :data:`FUNCTIONS`; the
-parser and evaluator pick it up automatically.
+To add a function, add a FunctionSpec to FUNCTIONS.
 """
 
 from __future__ import annotations
@@ -53,9 +50,6 @@ class FunctionSpec:
         return f"{self.min_args} to {self.max_args} arguments"
 
 
-# --- helpers ----------------------------------------------------------------
-
-
 def _clean_trig(value: float) -> float:
     """Remove representation noise from a trigonometric result."""
     rounded = round(value, 15)
@@ -80,9 +74,6 @@ def _from_radians(x: float, mode: AngleMode) -> float:
 def _require_finite(name: str, x: float) -> None:
     if math.isinf(x):
         raise DomainError(f"{name} of an infinite value is undefined")
-
-
-# --- trigonometry -------------------------------------------------------------
 
 
 def _sin(args: Sequence[float], mode: AngleMode) -> float:
@@ -121,9 +112,6 @@ def _inverse_trig(name: str, fn: Callable[[float], float], bounded: bool) -> Imp
     return impl
 
 
-# --- hyperbolic -----------------------------------------------------------------
-
-
 def _hyperbolic(name: str, fn: Callable[[float], float]) -> Impl:
     def impl(args: Sequence[float], _mode: AngleMode) -> float:
         try:
@@ -132,9 +120,6 @@ def _hyperbolic(name: str, fn: Callable[[float], float]) -> Impl:
             raise CalcOverflowError(f"{name} result is too large") from exc
 
     return impl
-
-
-# --- logarithms ------------------------------------------------------------------
 
 
 def _log(args: Sequence[float], _mode: AngleMode) -> float:
@@ -153,9 +138,6 @@ def _ln(args: Sequence[float], _mode: AngleMode) -> float:
     if args[0] <= 0:
         raise DomainError("ln is only defined for x > 0")
     return math.log(args[0])
-
-
-# --- roots and powers -----------------------------------------------------------
 
 
 def _sqrt(args: Sequence[float], _mode: AngleMode) -> float:

@@ -1,9 +1,4 @@
-"""Colours, type and spacing for the interface.
-
-One accent colour (amber) marks the operators and the equals key. Everything
-else is a step on a neutral charcoal scale, so hierarchy comes from tone and
-type size rather than decoration.
-"""
+"""Colours, fonts and spacing used by the interface."""
 
 from __future__ import annotations
 

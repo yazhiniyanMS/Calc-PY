@@ -9,7 +9,6 @@ from .errors import CalcOverflowError, DivisionByZeroError, EvaluationError, Par
 from .functions import CONSTANTS, FUNCTIONS, AngleMode, factorial, power
 from .parser import parse
 
-#: Guards against pathological input (pasted megabytes of text).
 MAX_EXPRESSION_LENGTH = 10_000
 
 
@@ -18,19 +17,9 @@ def evaluate(
     angle_mode: AngleMode = AngleMode.RAD,
     ans: float = 0.0,
 ) -> float:
-    """Parse and evaluate *expression*.
+    """Evaluate *expression*. ``ans`` is the value used for ``Ans``.
 
-    Args:
-        expression: The expression text, e.g. ``"2sin(30) + 3!"``.
-        angle_mode: Unit for trigonometric functions.
-        ans: Value substituted for ``Ans`` (the previous result).
-
-    Returns:
-        The result as a finite ``float``.
-
-    Raises:
-        ParseError: the expression is malformed.
-        EvaluationError: a subclass describing why evaluation failed.
+    Raises ParseError or an EvaluationError subclass.
     """
     if len(expression) > MAX_EXPRESSION_LENGTH:
         raise ParseError(f"Expression is longer than {MAX_EXPRESSION_LENGTH} characters", MAX_EXPRESSION_LENGTH)
